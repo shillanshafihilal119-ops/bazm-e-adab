@@ -1,0 +1,474 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --burgundy: #542e32;
+  --parchment: #d8c6a5;
+  --forest: #263b35;
+  --ivory: #f5f0e6;
+  --ink: #24211f;
+  --gold: #b69a65;
+}
+
+@layer base {
+  * {
+    border-color: rgba(84, 46, 50, 0.16);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: var(--font-body), "EB Garamond", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+  }
+
+  ::selection {
+    background: var(--burgundy);
+    color: var(--ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+  }
+
+  [dir="rtl"] {
+    letter-spacing: 0;
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+    line-height: 2;
+  }
+
+  [dir="rtl"] body :where(p, a, span, li, label, button, select, option, dt, dd, blockquote, figcaption, input, textarea) {
+    letter-spacing: 0;
+  }
+
+  [dir="rtl"] p,
+  [dir="rtl"] li {
+    line-height: 2.05;
+  }
+
+  [dir="rtl"] input,
+  [dir="rtl"] textarea,
+  [dir="rtl"] select {
+    line-height: 1.9;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6 {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+
+  [dir="rtl"] .font-display {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+  }
+
+  [dir="rtl"] .eyebrow {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-editorial px-6 sm:px-8 lg:px-12;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-5xl px-6 sm:px-8;
+  }
+
+  .font-urdu {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
+      serif;
+    letter-spacing: 0;
+  }
+
+  .urdu-body {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
+      serif;
+    line-height: 2.2;
+    letter-spacing: 0;
+    font-size: 1.06em;
+  }
+
+  .eyebrow {
+    @apply text-[0.68rem] font-medium uppercase tracking-extra-wide text-burgundy;
+  }
+
+  .micro-label {
+    @apply text-[0.66rem] uppercase tracking-[0.2em];
+  }
+
+  [dir="rtl"] .micro-label {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+    font-size: 0.88rem;
+    line-height: 1.9;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .eyebrow-light {
+    @apply text-[0.68rem] font-medium uppercase tracking-extra-wide text-parchment;
+  }
+
+  [dir="rtl"] .eyebrow,
+  [dir="rtl"] .eyebrow-light {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  [dir="rtl"] h1.font-display:not([lang="en"]),
+  [dir="rtl"] h2.font-display:not([lang="en"]),
+  [dir="rtl"] h3.font-display:not([lang="en"]),
+  [dir="rtl"] h4.font-display:not([lang="en"]),
+  [dir="rtl"] p.font-display:not([lang="en"]) {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+    font-style: normal;
+    letter-spacing: 0;
+    line-height: 1.9;
+    text-transform: none;
+  }
+
+  [dir="rtl"] .display-hero:not([lang="en"]),
+  [dir="rtl"] .display-page:not([lang="en"]),
+  [dir="rtl"] .display-section:not([lang="en"]),
+  [dir="rtl"] .display-card:not([lang="en"]) {
+    line-height: 1.9;
+    letter-spacing: 0;
+  }
+
+  .display-hero {
+    font-size: clamp(3.35rem, 9.5vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.015em;
+  }
+
+  .display-page {
+    font-size: clamp(2.8rem, 6.2vw, 5.9rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+  }
+
+  .display-section {
+    font-size: clamp(2.15rem, 4.6vw, 4.1rem);
+    line-height: 1.02;
+  }
+
+  .display-card {
+    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+    line-height: 1.08;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-3 border px-6 py-3.5 text-[0.68rem] font-medium uppercase tracking-[0.22em] transition-all duration-300 ease-literary sm:px-7;
+  }
+
+  .btn-primary {
+    @apply border-burgundy bg-burgundy text-ivory hover:border-gold hover:bg-burgundy-deep;
+  }
+
+  .btn-outline {
+    @apply border-ink/30 bg-transparent text-ink hover:border-burgundy hover:text-burgundy;
+  }
+
+  .btn-light {
+    @apply border-ivory/45 bg-transparent text-ivory hover:border-gold hover:bg-ivory hover:text-ink;
+  }
+
+  .btn-gold {
+    @apply border-gold bg-gold text-ink hover:border-parchment hover:bg-parchment;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-burgundy transition-colors duration-300 hover:text-gold-deep;
+  }
+
+  .link-arrow-light {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-parchment transition-colors duration-300 hover:text-gold-light;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-ink/15;
+  }
+
+  .frame-offset {
+    position: relative;
+  }
+
+  .frame-offset::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(182, 154, 101, 0.55);
+    transform: translate(10px, 10px);
+    pointer-events: none;
+  }
+
+  [dir="rtl"] .frame-offset::after {
+    transform: translate(-10px, 10px);
+  }
+
+  .paper-panel {
+    background-color: rgba(245, 240, 230, 0.72);
+    border: 1px solid rgba(84, 46, 50, 0.16);
+  }
+
+  .arch-image {
+    border-radius: 999px 999px 0 0;
+  }
+
+  .status-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-current;
+  }
+
+  .book-cover {
+    position: relative;
+    aspect-ratio: 3 / 4.2;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(182, 154, 101, 0.16), transparent 55%),
+      linear-gradient(145deg, #5f3439 0%, #542e32 55%, #402225 100%);
+    box-shadow:
+      0 30px 60px -28px rgba(36, 33, 31, 0.7),
+      inset 0 0 0 1px rgba(216, 198, 165, 0.15);
+    transform-style: preserve-3d;
+  }
+
+  .book-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 7px;
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.38),
+      rgba(216, 198, 165, 0.12),
+      rgba(0, 0, 0, 0.2)
+    );
+  }
+
+  [dir="rtl"] .book-cover::before {
+    inset: 0 0 0 auto;
+  }
+
+  .book-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .prose-literary p {
+    margin-bottom: 1.6em;
+  }
+
+  .prose-literary p:last-child {
+    margin-bottom: 0;
+  }
+
+  .article-body > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+    font-size: 4.9em;
+    line-height: 0.78;
+    padding-inline-end: 0.12em;
+    padding-block-start: 0.08em;
+    color: var(--burgundy);
+  }
+
+  [dir="rtl"] .article-body > p:first-of-type::first-letter {
+    float: none;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    padding: 0;
+    color: inherit;
+  }
+
+  .skip-link {
+    @apply absolute left-4 top-4 z-[200] -translate-y-24 bg-burgundy px-5 py-3 text-sm text-ivory transition-transform focus:translate-y-0;
+  }
+
+  [dir="rtl"] .skip-link {
+    left: auto;
+    right: 1rem;
+  }
+
+  [dir="rtl"] .btn,
+  [dir="rtl"] .link-arrow,
+  [dir="rtl"] .link-arrow-light {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  [dir="rtl"] .btn {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .writing-vertical {
+    writing-mode: vertical-rl;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .flip-rtl {
+    transform: scaleX(1);
+  }
+
+  [dir="rtl"] .flip-rtl {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .article-body > p:first-of-type::first-letter {
+    color: black;
+  }
+}
