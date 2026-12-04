@@ -39,11 +39,12 @@ export function AboutView({ locale }: AboutViewProps) {
         title={copy.about.hero.title}
         urduTitle={locale === "en" ? copy.about.hero.urduTitle : undefined}
         intro={copy.about.hero.intro}
+        folio="01"
       />
 
       <section className="bg-ivory py-20 sm:py-24 lg:py-28">
         <div className="container-editorial grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-20">
-          <div>
+          <div className="reveal">
             <SectionHeading
               label={copy.about.vision.label}
               title={copy.about.vision.title}
@@ -67,7 +68,7 @@ export function AboutView({ locale }: AboutViewProps) {
             </blockquote>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl lg:mx-0">
+          <div className="reveal relative mx-auto w-full max-w-xl lg:mx-0">
             <div
               aria-hidden="true"
               className="absolute -inset-3 border border-gold/35"
@@ -97,13 +98,15 @@ export function AboutView({ locale }: AboutViewProps) {
 
       <section className="border-y border-ink/10 bg-parchment-light/55 py-20 sm:py-24">
         <div className="container-editorial">
-          <SectionHeading
-            label={copy.about.principles.label}
-            title={copy.about.principles.title}
-            align="center"
-          />
+          <div className="reveal">
+            <SectionHeading
+              label={copy.about.principles.label}
+              title={copy.about.principles.title}
+              align="center"
+            />
+          </div>
 
-          <div className="mt-12 grid gap-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+          <div className="reveal mt-12 grid gap-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
             {copy.about.principles.items.map((item, index) => (
               <div key={item.title} className="border-t border-ink/15 pt-6">
                 <span className="font-display text-[1.35rem] leading-none text-gold-deep">
@@ -131,7 +134,7 @@ export function AboutView({ locale }: AboutViewProps) {
           }}
         />
         <div className="container-editorial relative grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-20">
-          <div>
+          <div className="reveal">
             <div className="relative">
               <div
                 aria-hidden="true"
@@ -159,7 +162,7 @@ export function AboutView({ locale }: AboutViewProps) {
             </p>
           </div>
 
-          <div>
+          <div className="reveal">
             <SectionHeading
               label={copy.about.approach.label}
               title={copy.about.approach.title}
@@ -193,12 +196,14 @@ export function AboutView({ locale }: AboutViewProps) {
 
       <section className="bg-ivory py-20 sm:py-24">
         <div className="container-editorial grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <SectionHeading
-            label={copy.about.now.label}
-            title={copy.about.now.title}
-          />
+          <div className="reveal">
+            <SectionHeading
+              label={copy.about.now.label}
+              title={copy.about.now.title}
+            />
+          </div>
 
-          <div>
+          <div className="reveal">
             <p className="text-[1.05rem] leading-relaxed text-ink-soft">
               {copy.about.now.body}
             </p>
@@ -236,7 +241,7 @@ export function AboutView({ locale }: AboutViewProps) {
               "radial-gradient(circle at 50% 50%, #D8C6A5 0, transparent 45%)",
           }}
         />
-        <div className="container-narrow relative text-center">
+        <div className="reveal container-narrow relative text-center">
           <p className="eyebrow-light">{copy.about.cta.label}</p>
           <h2 className="display-section mt-4 text-ivory">
             {copy.about.cta.title}

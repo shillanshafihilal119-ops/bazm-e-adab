@@ -70,11 +70,16 @@ const config: Config = {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
         },
+        "hero-drift": {
+          from: { transform: "scale(1.02) translate3d(0, 0, 0)" },
+          to: { transform: "scale(1.09) translate3d(-1.2%, -0.8%, 0)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both",
         "fade-in": "fade-in 1s ease both",
         "rule-grow": "rule-grow 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) both",
+        "hero-drift": "hero-drift 36s ease-in-out infinite alternate",
       },
     },
   },

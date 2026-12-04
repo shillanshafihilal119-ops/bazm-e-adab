@@ -70,6 +70,15 @@ export function SiteFooter({ locale }: SiteFooterProps) {
               {site.motto.ur}
             </p>
             <Ornament tone="light" className="mt-8 justify-start" />
+            <p
+              className={
+                locale === "ur"
+                  ? "font-urdu mt-6 max-w-xs text-[0.8rem] leading-[1.9] text-parchment/35"
+                  : "mt-6 max-w-xs text-[0.66rem] leading-relaxed text-parchment/35"
+              }
+            >
+              {copy.footer.colophon}
+            </p>
           </div>
 
           <div>

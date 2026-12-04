@@ -133,7 +133,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
 
           <nav
             aria-label={locale === "en" ? "Primary navigation" : "بنیادی نیویگیشن"}
-            className="hidden items-center gap-6 lg:flex xl:gap-8"
+            className="hidden items-center gap-5 lg:flex xl:gap-8"
           >
             {navItems.map((item) => {
               const active = isActivePath(pathname, item.href);
@@ -142,16 +142,16 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
                   key={item.key}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-2 transition-colors duration-300 hover:text-burgundy ${
+                  className={`group relative whitespace-nowrap py-2 transition-colors duration-300 hover:text-burgundy ${
                     locale === "ur"
-                      ? "font-urdu text-[0.98rem] leading-[1.8]"
-                      : "text-[0.64rem] uppercase tracking-[0.19em]"
+                      ? "font-urdu text-[0.92rem] leading-[1.8] xl:text-[0.98rem]"
+                      : "text-[0.61rem] uppercase tracking-[0.17em] xl:text-[0.64rem] xl:tracking-[0.19em]"
                   } ${active ? "text-burgundy" : "text-ink-soft"}`}
                 >
                   {copy.nav[item.key]}
                   <span
                     aria-hidden="true"
-                    className={`absolute -bottom-0.5 start-0 h-px bg-gold transition-all duration-300 ${
+                    className={`absolute -bottom-0.5 start-0 h-px bg-gold transition-all duration-300 group-hover:w-full ${
                       active ? "w-full" : "w-0"
                     }`}
                   />
@@ -162,6 +162,8 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
 
           <div className="flex items-center gap-2 sm:gap-4">
             <div
+              dir="ltr"
+              role="group"
               className="hidden items-center gap-2 border-e border-ink/15 pe-4 sm:flex"
               aria-label={copy.common.language}
             >
@@ -200,6 +202,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="mobile-menu"
+              aria-haspopup="dialog"
               className="inline-flex h-11 w-11 items-center justify-center border border-ink/20 text-ink transition-colors hover:border-burgundy hover:text-burgundy lg:hidden"
             >
               <MenuIcon className="h-5 w-5" />
@@ -216,7 +219,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
           role="dialog"
           aria-modal="true"
           aria-label={copy.common.menu}
-          className="fixed inset-0 z-[80] overflow-y-auto bg-ivory lg:hidden"
+          className="menu-enter fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-ivory lg:hidden"
         >
           <div className="container-editorial flex h-[4.6rem] items-center justify-between border-b border-ink/10">
             <Logo locale={locale} />
@@ -271,7 +274,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
             <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-b border-ink/10 pb-8">
               <div>
                 <p className="eyebrow">{copy.common.language}</p>
-                <div className="mt-3 flex items-center gap-3">
+                <div dir="ltr" className="mt-3 flex items-center gap-3">
                   <Link
                     href={languagePath(pathname, "en")}
                     hrefLang="en"

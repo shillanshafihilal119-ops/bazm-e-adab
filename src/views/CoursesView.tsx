@@ -25,16 +25,17 @@ export function CoursesView({ locale }: CoursesViewProps) {
         title={copy.coursesPage.hero.title}
         urduTitle={locale === "en" ? copy.coursesPage.hero.urduTitle : undefined}
         intro={copy.coursesPage.hero.intro}
+        folio="02"
       />
 
       <section className="border-b border-ink/10 bg-parchment-light/50">
         <div className="container-editorial py-10 sm:py-12">
           <p className="eyebrow mb-5">{copy.coursesPage.status.heading}</p>
-          <div className="grid gap-5 sm:grid-cols-2 lg:gap-8">
+          <div className="reveal grid gap-5 sm:grid-cols-2 lg:gap-8">
             <div className="border border-ink/12 bg-ivory p-5 sm:p-6">
               <StatusBadge status="enrolling" locale={locale} />
               <h2 className="mt-3 font-display text-[1.4rem] leading-tight text-ink">
-                {copy.coursesPage.status.openTitle}
+                {copy.coursesPage.status.openHeading}
               </h2>
               <p className="mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
                 {copy.coursesPage.status.openBody}
@@ -43,7 +44,7 @@ export function CoursesView({ locale }: CoursesViewProps) {
             <div className="border border-ink/12 bg-ivory/70 p-5 sm:p-6">
               <StatusBadge status="planned" locale={locale} />
               <h2 className="mt-3 font-display text-[1.4rem] leading-tight text-ink">
-                {copy.coursesPage.status.plannedTitle}
+                {copy.coursesPage.status.plannedHeading}
               </h2>
               <p className="mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
                 {copy.coursesPage.status.plannedBody}
@@ -55,7 +56,7 @@ export function CoursesView({ locale }: CoursesViewProps) {
 
       <section className="bg-ivory py-14 sm:py-16">
         <div className="container-editorial">
-          <div className="flex flex-col gap-6 border border-gold/40 bg-parchment-light/35 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div className="reveal flex flex-col gap-6 border border-gold/40 bg-parchment-light/35 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="flex items-start gap-5">
               <span
                 aria-hidden="true"
@@ -144,7 +145,7 @@ export function CoursesView({ locale }: CoursesViewProps) {
               <section
                 key={category.id}
                 id={category.id}
-                className="scroll-mt-32 border-t border-ink/15 pt-10 sm:pt-12"
+                className="reveal scroll-mt-32 border-t border-ink/15 pt-10 sm:pt-12"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <div className="max-w-3xl">

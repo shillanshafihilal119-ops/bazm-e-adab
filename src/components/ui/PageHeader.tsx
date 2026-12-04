@@ -11,6 +11,7 @@ interface PageHeaderProps {
   children?: ReactNode;
   breadcrumb?: { label: string; href: string };
   tone?: "ivory" | "parchment" | "forest";
+  folio?: string;
 }
 
 export function PageHeader({
@@ -21,6 +22,7 @@ export function PageHeader({
   children,
   breadcrumb,
   tone = "ivory",
+  folio,
 }: PageHeaderProps) {
   const toneClasses = {
     ivory: "bg-ivory text-ink",
@@ -92,6 +94,52 @@ export function PageHeader({
               </p>
               {children && <div className="mt-7">{children}</div>}
             </div>
+          )}
+        </div>
+
+        <div
+          className={`mt-12 flex items-center justify-between gap-5 border-t pt-4 sm:mt-14 ${
+            isDark ? "border-parchment/15" : "border-ink/10"
+          }`}
+        >
+          <p
+            className={`micro-label flex flex-wrap items-baseline gap-x-2.5 gap-y-1 ${
+              isDark ? "text-parchment/45" : "text-ink-faint"
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`me-1 h-1 w-1 rotate-45 ${
+                isDark ? "bg-gold-light/70" : "bg-gold"
+              }`}
+            />
+            <span lang="en" className="font-body">
+              Bazm-e-Adab
+            </span>
+            <span aria-hidden="true" className="opacity-50">
+              ·
+            </span>
+            <span
+              lang="ur"
+              className={`font-urdu text-[0.86rem] normal-case leading-none tracking-normal ${
+                isDark ? "text-parchment/60" : "text-burgundy/70"
+              }`}
+            >
+              بزمِ ادب
+            </span>
+          </p>
+
+          {folio && (
+            <p
+              aria-hidden="true"
+              lang="en"
+              dir="ltr"
+              className={`shrink-0 font-display text-[1.3rem] leading-none ${
+                isDark ? "text-gold-light/65" : "text-gold-deep/75"
+              }`}
+            >
+              {folio}
+            </p>
           )}
         </div>
       </div>

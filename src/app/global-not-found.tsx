@@ -29,6 +29,7 @@ export default function GlobalNotFound() {
     <html
       lang="en"
       dir="ltr"
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${ebGaramond.variable} ${nastaliq.variable}`}
     >
       <head>
@@ -50,6 +51,14 @@ export default function GlobalNotFound() {
           </div>
 
           <div className="relative max-w-2xl text-center">
+            <div className="mb-10 flex flex-col items-center gap-1.5">
+              <span className="font-display text-[1.35rem] uppercase leading-none tracking-[0.16em] text-ink">
+                Bazm-e-Adab
+              </span>
+              <span className="font-urdu text-lg leading-[1.8] text-burgundy">
+                بزمِ ادب
+              </span>
+            </div>
             <p className="eyebrow">404 · Page not found</p>
             <h1 className="display-section mt-4 text-ink">
               This page has wandered off the shelf.
@@ -84,6 +93,37 @@ export default function GlobalNotFound() {
                 اردو سرِ ورق
               </a>
             </div>
+
+            <nav
+              aria-label="Places to continue"
+              className="mx-auto mt-10 max-w-lg border-t border-ink/10 pt-6"
+            >
+              <p className="micro-label text-ink-faint">
+                You might be looking for
+              </p>
+              <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                {[
+                  { label: "Courses", href: "/courses" },
+                  { label: "The Literary Journal", href: "/journal" },
+                  { label: "Contact", href: "/contact" },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="group inline-flex items-center gap-1.5 text-[0.95rem] text-ink-soft transition-colors hover:text-burgundy"
+                    >
+                      {item.label}
+                      <span
+                        aria-hidden="true"
+                        className="text-[0.72rem] text-gold-deep transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </main>
       </body>

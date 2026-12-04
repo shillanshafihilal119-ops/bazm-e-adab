@@ -25,39 +25,41 @@ export function DepartmentsView({ locale }: DepartmentsViewProps) {
         title={copy.departmentsPage.hero.title}
         urduTitle={locale === "en" ? copy.departmentsPage.hero.urduTitle : undefined}
         intro={copy.departmentsPage.hero.intro}
+        folio="03"
       />
 
-      <div className="border-b border-ink/10 bg-ivory">
-        <div className="container-editorial">
-          <nav
-            aria-label={copy.departmentsPage.hero.label}
-            className="hide-scrollbar flex gap-2 overflow-x-auto py-5"
-          >
-            {departments.map((department) => (
-              <a
-                key={department.id}
-                href={`#${department.id}`}
-                className="group inline-flex shrink-0 items-center gap-2.5 border border-ink/15 bg-ivory px-4 py-2.5 transition-colors hover:border-burgundy/50 hover:bg-ivory-warm"
-              >
-                <span className="font-display text-[0.85rem] text-gold-deep">
-                  {department.number}
-                </span>
-                <span
-                  className={
-                    locale === "ur"
-                      ? "font-urdu text-[0.9rem] leading-[1.8] text-ink-soft group-hover:text-burgundy"
-                      : "text-[0.6rem] uppercase tracking-[0.14em] text-ink-soft group-hover:text-burgundy"
-                  }
+      <div className="relative">
+        <div className="sticky top-[4.6rem] z-30 border-y border-ink/10 bg-ivory/95 shadow-[0_14px_30px_-28px_rgba(36,33,31,0.6)] backdrop-blur-sm lg:top-[5.35rem]">
+          <div className="container-editorial">
+            <nav
+              aria-label={copy.departmentsPage.hero.label}
+              className="hide-scrollbar flex gap-2 overflow-x-auto py-3"
+            >
+              {departments.map((department) => (
+                <a
+                  key={department.id}
+                  href={`#${department.id}`}
+                  className="group inline-flex shrink-0 items-center gap-2.5 border border-ink/15 bg-ivory px-4 py-2.5 transition-colors hover:border-burgundy/50 hover:bg-ivory-warm"
                 >
-                  {department.shortName[locale]}
-                </span>
-              </a>
-            ))}
-          </nav>
+                  <span className="font-display text-[0.85rem] text-gold-deep">
+                    {department.number}
+                  </span>
+                  <span
+                    className={
+                      locale === "ur"
+                        ? "font-urdu text-[0.9rem] leading-[1.8] text-ink-soft group-hover:text-burgundy"
+                        : "text-[0.6rem] uppercase tracking-[0.14em] text-ink-soft group-hover:text-burgundy"
+                    }
+                  >
+                    {department.shortName[locale]}
+                  </span>
+                </a>
+              ))}
+            </nav>
+          </div>
         </div>
-      </div>
 
-      {departments.map((department, index) => {
+        {departments.map((department, index) => {
         const isEven = index % 2 === 0;
         const relatedCourses = department.courseSlugs
           .map((slug) => getCourse(slug))
@@ -67,12 +69,12 @@ export function DepartmentsView({ locale }: DepartmentsViewProps) {
           <section
             key={department.id}
             id={department.id}
-            className={`scroll-mt-28 border-b border-ink/10 py-16 sm:py-20 ${
+            className={`scroll-mt-40 border-b border-ink/10 py-16 sm:py-20 ${
               isEven ? "bg-ivory" : "bg-parchment-light/35"
             }`}
           >
             <div className="container-editorial">
-              <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-16">
+              <div className="reveal grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-16">
                 <div className={`relative ${isEven ? "" : "lg:order-2"}`}>
                   <span
                     aria-hidden="true"
@@ -192,6 +194,7 @@ export function DepartmentsView({ locale }: DepartmentsViewProps) {
           </section>
         );
       })}
+      </div>
 
       <section className="bg-forest py-16 text-ivory sm:py-20">
         <div className="container-editorial flex flex-col items-center gap-7 text-center">

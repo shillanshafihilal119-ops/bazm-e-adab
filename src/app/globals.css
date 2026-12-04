@@ -76,6 +76,15 @@
     letter-spacing: 0;
   }
 
+  /*
+   * An Urdu line embedded in an English page still shapes right-to-left, but it
+   * should sit on the same edge as the English text around it. Inheriting the
+   * parent's alignment fixes that without changing the bidi direction.
+   */
+  [lang="ur"] {
+    text-align: inherit;
+  }
+
   [dir="rtl"] body {
     font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
     line-height: 2;
@@ -96,18 +105,22 @@
     line-height: 1.9;
   }
 
-  [dir="rtl"] h1,
-  [dir="rtl"] h2,
-  [dir="rtl"] h3,
-  [dir="rtl"] h4,
-  [dir="rtl"] h5,
-  [dir="rtl"] h6 {
+  [dir="rtl"] h1:not([lang="en"]),
+  [dir="rtl"] h2:not([lang="en"]),
+  [dir="rtl"] h3:not([lang="en"]),
+  [dir="rtl"] h4:not([lang="en"]),
+  [dir="rtl"] h5:not([lang="en"]),
+  [dir="rtl"] h6:not([lang="en"]) {
     font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
     line-height: 1.65;
     letter-spacing: 0;
   }
 
-  [dir="rtl"] .font-display {
+  /*
+   * Urdu headings take Nastaliq, but anything explicitly marked as English -
+   * the wordmark, folio numerals, Latin proper nouns - keeps the serif face.
+   */
+  [dir="rtl"] .font-display:not([lang="en"]) {
     font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
   }
 
@@ -405,10 +418,28 @@
   }
 }
 
+/*
+ * A page change is a change of light, not a movement of furniture. Keeping the
+ * transition to opacity means fixed-position elements inside a page (such as
+ * the reading-progress rule) are never trapped by a transformed ancestor.
+ */
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -416,8 +447,16 @@
   }
 }
 
-.page-enter {
-  animation: page-enter 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+.menu-enter {
+  animation: menu-enter 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.reading-progress-fill {
+  transform-origin: left center;
+}
+
+[dir="rtl"] .reading-progress-fill {
+  transform-origin: right center;
 }
 
 @supports (animation-timeline: view()) {

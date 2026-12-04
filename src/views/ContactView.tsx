@@ -25,11 +25,12 @@ export function ContactView({ locale }: ContactViewProps) {
         title={copy.contactPage.hero.title}
         urduTitle={locale === "en" ? copy.contactPage.hero.urduTitle : undefined}
         intro={copy.contactPage.hero.intro}
+        folio="05"
       />
 
       <section className="bg-ivory py-16 sm:py-20 lg:py-24">
         <div className="container-editorial grid gap-12 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start lg:gap-16">
-          <div>
+          <div className="reveal">
             <div className="border-s-2 border-gold ps-5">
               <p className="eyebrow">{copy.contactPage.email.label}</p>
               <h2 className="mt-3 font-display text-[1.9rem] leading-[1.08] text-ink sm:text-[2.2rem]">
@@ -134,12 +135,14 @@ export function ContactView({ locale }: ContactViewProps) {
             <Ornament tone="gold" className="mt-10 justify-start" />
           </div>
 
-          <ContactFormSection locale={locale} />
+          <div className="reveal">
+            <ContactFormSection locale={locale} />
+          </div>
         </div>
       </section>
 
       <section className="border-t border-ink/10 bg-parchment-light/40 py-14">
-        <div className="container-editorial text-center">
+        <div className="reveal container-editorial text-center">
           <p
             lang="ur"
             dir="rtl"

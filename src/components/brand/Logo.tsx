@@ -87,7 +87,7 @@ export function Logo({
             }`}
           />
           <span
-            className={`hidden sm:block ${
+            className={`hidden sm:block lg:hidden xl:block ${
               locale === "ur"
                 ? "font-urdu text-[0.8rem] leading-[1.8]"
                 : "text-[0.52rem] uppercase tracking-[0.2em]"

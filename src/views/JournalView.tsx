@@ -27,16 +27,23 @@ export function JournalView({ locale }: JournalViewProps) {
         title={copy.journalPage.hero.title}
         urduTitle={locale === "en" ? copy.journalPage.hero.urduTitle : undefined}
         intro={copy.journalPage.hero.intro}
+        folio="04"
       />
 
       <div className="border-b border-gold/35 bg-parchment-light">
-        <div className="container-editorial flex items-start gap-4 py-4 sm:py-5">
-          <span
-            aria-hidden="true"
-            className="mt-2 h-2 w-2 shrink-0 rotate-45 border border-burgundy/70"
-          />
-          <p className="max-w-4xl text-[0.84rem] leading-relaxed text-burgundy">
-            {copy.journalPage.notice}
+        <div className="container-editorial flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-5">
+          <div className="flex items-start gap-4">
+            <span
+              aria-hidden="true"
+              className="mt-2 h-2 w-2 shrink-0 rotate-45 border border-burgundy/70"
+            />
+            <p className="max-w-4xl text-[0.84rem] leading-relaxed text-burgundy">
+              {copy.journalPage.notice}
+            </p>
+          </div>
+          <p className="micro-label shrink-0 ps-6 text-burgundy/55 sm:ps-0 sm:text-end">
+            {String(articles.length).padStart(2, "0")} ·{" "}
+            {copy.common.editorialExamples}
           </p>
         </div>
       </div>
@@ -53,7 +60,7 @@ export function JournalView({ locale }: JournalViewProps) {
           <div className="mt-7 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
             <Link
               href={paths.article(locale, featured.slug)}
-              className="group relative aspect-[16/11] overflow-hidden bg-parchment-deep"
+              className="reveal group relative aspect-[16/11] overflow-hidden bg-parchment-deep"
             >
               <Image
                 src={featured.image}
@@ -81,7 +88,7 @@ export function JournalView({ locale }: JournalViewProps) {
               </span>
             </Link>
 
-            <div>
+            <div className="reveal">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-burgundy/75">
                 <span className="eyebrow">{featured.category[locale]}</span>
                 <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-gold" />
@@ -127,7 +134,7 @@ export function JournalView({ locale }: JournalViewProps) {
 
       <section className="border-y border-ink/10 bg-parchment-light/40 py-16 sm:py-20">
         <div className="container-editorial">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="eyebrow">{copy.journalPage.hero.label}</p>
               <h2 className="mt-3 font-display text-[2rem] leading-tight text-ink sm:text-[2.5rem]">
@@ -139,7 +146,7 @@ export function JournalView({ locale }: JournalViewProps) {
             </p>
           </div>
 
-          <div className="mt-9 grid gap-10 sm:grid-cols-2 sm:gap-8">
+          <div className="reveal mt-9 grid gap-10 sm:grid-cols-2 sm:gap-8">
             {rest.map((article) => (
               <ArticleCard key={article.slug} article={article} locale={locale} />
             ))}
@@ -149,7 +156,7 @@ export function JournalView({ locale }: JournalViewProps) {
 
       <section className="bg-ivory py-16 sm:py-20">
         <div className="container-editorial">
-          <div className="relative overflow-hidden border border-ink/15 bg-ivory-warm p-8 text-center sm:p-12">
+          <div className="reveal relative overflow-hidden border border-ink/15 bg-ivory-warm p-8 text-center sm:p-12">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-[0.35]"

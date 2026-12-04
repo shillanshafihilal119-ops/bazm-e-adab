@@ -4,6 +4,7 @@ import { ui } from "@/content/ui";
 import { paths } from "@/lib/paths";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Ornament } from "@/components/brand/Ornament";
+import { ArrowUpRight } from "@/components/ui/Icons";
 
 interface NotFoundViewProps {
   locale: Locale;
@@ -50,14 +51,26 @@ export function NotFoundView({ locale }: NotFoundViewProps) {
             {copy.common.exploreCourses}
           </ButtonLink>
         </div>
-        <p className="mt-8">
-          <Link
-            href={paths.contact(locale)}
-            className="micro-label text-ink-faint underline decoration-ink/20 underline-offset-4 transition-colors hover:text-burgundy"
-          >
-            {copy.common.contactAcademy}
-          </Link>
-        </p>
+        <div className="mx-auto mt-10 max-w-xl border-t border-ink/10 pt-6">
+          <p className="micro-label text-ink-faint">{copy.notFound.suggestions}</p>
+          <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {[
+              { label: copy.nav.courses, href: paths.courses(locale) },
+              { label: copy.nav.journal, href: paths.journal(locale) },
+              { label: copy.nav.contact, href: paths.contact(locale) },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="group inline-flex items-center gap-1.5 text-[0.95rem] text-ink-soft transition-colors hover:text-burgundy"
+                >
+                  {item.label}
+                  <ArrowUpRight className="h-3 w-3 text-gold-deep transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
         <Ornament tone="gold" className="mt-10" />
       </div>
     </section>

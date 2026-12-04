@@ -1,5 +1,6 @@
 import { Cormorant_Garamond, EB_Garamond, Noto_Nastaliq_Urdu } from "next/font/google";
 import type { ReactNode } from "react";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
@@ -42,6 +43,7 @@ export function RootShell({ locale, children }: RootShellProps) {
     <html
       lang={locale}
       dir={locale === "ur" ? "rtl" : "ltr"}
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${ebGaramond.variable} ${nastaliq.variable}`}
     >
       <body id="top" className="min-h-screen bg-ivory font-body text-ink antialiased">
@@ -50,7 +52,7 @@ export function RootShell({ locale, children }: RootShellProps) {
         </a>
         <SiteHeader locale={locale} />
         <main id="main-content" tabIndex={-1}>
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <SiteFooter locale={locale} />
         <OrganizationJsonLd locale={locale} />

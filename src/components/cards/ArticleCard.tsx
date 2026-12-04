@@ -109,7 +109,9 @@ export function ArticleCard({
         </p>
 
         <span
-          className={`mt-auto inline-flex items-center gap-2 pt-5 text-burgundy transition-colors group-hover:text-gold-deep ${
+          className={`inline-flex items-center gap-2 pt-5 text-burgundy transition-colors group-hover:text-gold-deep ${
+            featured ? "mt-4" : "mt-auto"
+          } ${
             locale === "ur"
               ? "font-urdu text-[0.85rem] leading-[1.8]"
               : "text-[0.6rem] uppercase tracking-[0.18em]"

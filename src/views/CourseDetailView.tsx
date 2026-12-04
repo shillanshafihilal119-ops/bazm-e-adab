@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Course, Locale } from "@/content/types";
-import { getCategory, getRelatedCourses } from "@/content/courses";
+import { courses, getCategory, getRelatedCourses } from "@/content/courses";
 import { ui } from "@/content/ui";
 import { paths } from "@/lib/paths";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -23,6 +23,9 @@ export function CourseDetailView({ course, locale }: CourseDetailViewProps) {
   const otherLocale: Locale = locale === "en" ? "ur" : "en";
   const formatItems = copy.courseFormat[locale];
   const isOpen = course.status === "enrolling";
+  const courseNumber = String(
+    courses.findIndex((item) => item.slug === course.slug) + 1,
+  ).padStart(2, "0");
 
   const coverLabel = isOpen
     ? locale === "en"
@@ -36,16 +39,21 @@ export function CourseDetailView({ course, locale }: CourseDetailViewProps) {
     <>
       <section className="border-b border-ink/10 bg-parchment-light/50">
         <div className="container-editorial py-10 sm:py-14">
-          <Link
-            href={paths.courses(locale)}
-            className="micro-label inline-flex items-center gap-2 text-ink-faint transition-colors hover:text-burgundy"
-          >
-            <ArrowLeft className="h-3 w-3" />
-            {copy.coursesPage.detail.backToCatalogue}
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href={paths.courses(locale)}
+              className="micro-label inline-flex items-center gap-2 text-ink-faint transition-colors hover:text-burgundy"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              {copy.coursesPage.detail.backToCatalogue}
+            </Link>
+            <p className="micro-label text-ink-faint">
+              {courseNumber} / {String(courses.length).padStart(2, "0")}
+            </p>
+          </div>
 
           <div className="mt-9 grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-16">
-            <div>
+            <div className="reveal">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="eyebrow">{category?.name[locale]}</span>
                 <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-gold" />
@@ -72,16 +80,22 @@ export function CourseDetailView({ course, locale }: CourseDetailViewProps) {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-                <a href="#enquire" className="btn btn-primary group">
+                <a
+                  href="#enquire"
+                  className="btn btn-primary group w-full justify-center sm:w-auto"
+                >
                   <span>{copy.common.enquireNow}</span>
                 </a>
-                <Link href={paths.courses(locale)} className="btn btn-outline">
+                <Link
+                  href={paths.courses(locale)}
+                  className="btn btn-outline w-full justify-center sm:w-auto"
+                >
                   {copy.common.backToCourses}
                 </Link>
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-[17rem] sm:max-w-[19rem]">
+            <div className="reveal mx-auto w-full max-w-[17rem] sm:max-w-[19rem]">
               <BookCover
                 title={course.title[locale]}
                 urduTitle={course.title.ur}
@@ -129,14 +143,14 @@ export function CourseDetailView({ course, locale }: CourseDetailViewProps) {
       <section className="bg-ivory py-16 sm:py-20">
         <div className="container-editorial grid gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-start lg:gap-16">
           <div className="space-y-12">
-            <div>
+            <div className="reveal">
               <p className="eyebrow">{copy.coursesPage.detail.overview}</p>
               <p className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-ink-soft">
                 {course.description[locale]}
               </p>
             </div>
 
-            <div>
+            <div className="reveal">
               <h2 className="font-display text-[1.75rem] leading-tight text-ink sm:text-[2rem]">
                 {copy.coursesPage.detail.objectives}
               </h2>
@@ -153,7 +167,7 @@ export function CourseDetailView({ course, locale }: CourseDetailViewProps) {
               </ul>
             </div>
 
-            <div>
+            <div className="reveal">
               <h2 className="font-display text-[1.75rem] leading-tight text-ink sm:text-[2rem]">
                 {copy.coursesPage.detail.topics}
               </h2>
@@ -169,7 +183,7 @@ export function CourseDetailView({ course, locale }: CourseDetailViewProps) {
               </ul>
             </div>
 
-            <div className="grid gap-8 sm:grid-cols-2">
+            <div className="reveal grid gap-8 sm:grid-cols-2">
               <div>
                 <h2 className="font-display text-[1.6rem] leading-tight text-ink">
                   {copy.coursesPage.detail.audience}
@@ -199,7 +213,7 @@ export function CourseDetailView({ course, locale }: CourseDetailViewProps) {
               </div>
             </div>
 
-            <div id="enquire" className="scroll-mt-32 border border-ink/15 bg-ivory-warm p-6 sm:p-8">
+            <div id="enquire" className="reveal scroll-mt-32 border border-ink/15 bg-ivory-warm p-6 sm:p-8">
               <EnquiryForm locale={locale} mode="course" course={course} />
             </div>
           </div>
@@ -290,7 +304,7 @@ export function CourseDetailView({ course, locale }: CourseDetailViewProps) {
             </TextLink>
           </div>
 
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="reveal mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <CourseCard key={item.slug} course={item} locale={locale} />
             ))}

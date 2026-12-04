@@ -30,6 +30,7 @@ const en = {
     home: "Home",
     minRead: "min read",
     editorialExample: "Editorial example",
+    editorialExamples: "Editorial examples",
     unpublishedDraft: "Unpublished draft",
     imageCredits: "Image credits",
     contactAcademy: "Contact the academy",
@@ -105,8 +106,16 @@ const en = {
       all: "Browse the full catalogue",
       coverLabel: "A course in the making of a ghazal",
     },
+    catalogue: {
+      label: "IV · The Curriculum",
+      title: "More rooms in the house",
+      urduTitle: "گھر کے دیگر کمرے",
+      intro:
+        "Beyond the flagship, the catalogue is taking shape across five departments. Three courses offer a first view of its range.",
+      cta: "Browse all fifteen courses",
+    },
     why: {
-      label: "IV · Our Approach",
+      label: "V · Our Approach",
       title: "Why Bazm-e-Adab",
       urduTitle: "بزمِ ادب کیوں",
       intro:
@@ -139,7 +148,7 @@ const en = {
       ],
     },
     journal: {
-      label: "V · The Literary Journal",
+      label: "VI · The Literary Journal",
       title: "Notes from the Reading Room",
       urduTitle: "مطالعے کے کمرے سے",
       intro:
@@ -251,9 +260,11 @@ const en = {
     status: {
       heading: "Reading the catalogue",
       openTitle: "Open for enquiries",
+      openHeading: "The flagship course",
       openBody:
         "The course is ready to receive enrolment enquiries. Dates and details are confirmed individually.",
       plannedTitle: "In development",
+      plannedHeading: "Courses in preparation",
       plannedBody:
         "The course is being prepared. You are welcome to register your interest; we will share details when enrolment opens.",
     },
@@ -412,6 +423,8 @@ const en = {
     copyright: "All rights reserved.",
     independent: "An independent literary academy.",
     credits: "Image credits & licences",
+    colophon:
+      "Set in Cormorant Garamond, EB Garamond and Noto Nastaliq Urdu.",
   },
   notFound: {
     label: "404",
@@ -419,6 +432,7 @@ const en = {
     urduTitle: "یہ صفحہ شیلف سے کھو گیا ہے۔",
     body: "The page you are looking for may have moved, or may not exist yet.",
     cta: "Return to the academy",
+    suggestions: "You might be looking for",
   },
   credits: {
     label: "Credits",
@@ -439,6 +453,7 @@ const en = {
     type: {
       title: "Typography",
       body: "Cormorant Garamond, EB Garamond and Noto Nastaliq Urdu are used under the SIL Open Font License via Google Fonts.",
+      specimenLabel: "Type specimen",
     },
     note: "The photographs of the Long Room and Admont Abbey Library are used under their respective Creative Commons licences. They are not presented as the academy's own premises.",
   },
@@ -476,6 +491,7 @@ const ur: typeof en = {
     home: "ہوم",
     minRead: "منٹ کا مطالعہ",
     editorialExample: "ادارتی نمونہ",
+    editorialExamples: "ادارتی مثالیں",
     unpublishedDraft: "غیر مطبوعہ مسودہ",
     imageCredits: "تصاویر کے حوالے",
     contactAcademy: "اکادمی سے رابطہ",
@@ -551,8 +567,16 @@ const ur: typeof en = {
       all: "مکمل فہرست دیکھیں",
       coverLabel: "غزل کی تخلیق کا ایک کورس",
     },
+    catalogue: {
+      label: "IV · نصاب",
+      title: "گھر کے دیگر کمرے",
+      urduTitle: "گھر کے دیگر کمرے",
+      intro:
+        "نمایاں کورس سے آگے، پانچ شعبوں میں فہرست شکل لے رہی ہے۔ تین کورسز اس کے دائرے کی پہلی جھلک دیتے ہیں۔",
+      cta: "پندرہ کورسز دیکھیں",
+    },
     why: {
-      label: "IV · ہمارا طریقہ",
+      label: "V · ہمارا طریقہ",
       title: "بزمِ ادب کیوں",
       urduTitle: "بزمِ ادب کیوں",
       intro:
@@ -585,7 +609,7 @@ const ur: typeof en = {
       ],
     },
     journal: {
-      label: "V · ادبی جریدہ",
+      label: "VI · ادبی جریدہ",
       title: "مطالعے کے کمرے سے",
       urduTitle: "مطالعے کے کمرے سے",
       intro:
@@ -697,9 +721,11 @@ const ur: typeof en = {
     status: {
       heading: "فہرست کیسے پڑھیں",
       openTitle: "استفسار کے لیے کھلا",
+      openHeading: "نمایاں کورس",
       openBody:
         "کورس داخلے کے استفسار وصول کرنے کے لیے تیار ہے۔ تاریخیں اور تفصیلات انفرادی طور پر طے کی جائیں گی۔",
       plannedTitle: "زیرِ ترتیب",
+      plannedHeading: "تیاری میں کورسز",
       plannedBody:
         "کورس تیاری کے مرحلے میں ہے۔ آپ اپنی دلچسپی درج کروا سکتے ہیں؛ داخلہ کھلنے پر ہم تفصیلات بتائیں گے۔",
     },
@@ -857,6 +883,8 @@ const ur: typeof en = {
     copyright: "جملہ حقوق محفوظ ہیں۔",
     independent: "ایک خودمختار ادبی اکادمی۔",
     credits: "تصاویر کے حوالے اور لائسنس",
+    colophon:
+      "کورمورنٹ گارامنڈ، ای بی گارامنڈ اور نوٹو نستعلیق اردو میں۔",
   },
   notFound: {
     label: "404",
@@ -864,6 +892,7 @@ const ur: typeof en = {
     urduTitle: "This page has wandered off the shelf.",
     body: "آپ جس صفحے کی تلاش میں ہیں وہ منتقل ہو گیا ہے، یا ابھی موجود نہیں۔",
     cta: "اکادمی پر واپس جائیں",
+    suggestions: "آپ شاید یہ تلاش کر رہے تھے",
   },
   credits: {
     label: "حوالے",
@@ -884,6 +913,7 @@ const ur: typeof en = {
     type: {
       title: "حروفِ تہجی",
       body: "کورمورنٹ گارامنڈ، ای بی گارامنڈ اور نوٹو نستعلیق اردو SIL اوپن فونٹ لائسنس کے تحت گوگل فونٹس سے استعمال کیے گئے ہیں۔",
+      specimenLabel: "حروف کا نمونہ",
     },
     note: "لانگ روم اور ایڈمونٹ ایبی لائبریری کی تصاویر اپنے متعلقہ کریئیٹو کامنز لائسنس کے تحت استعمال کی گئی ہیں۔ انھیں اکادمی کی اپنی عمارت کے طور پر پیش نہیں کیا جاتا۔",
   },

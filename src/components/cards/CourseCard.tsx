@@ -61,9 +61,11 @@ export function CourseCard({
         {course.title[otherLocale]}
       </p>
 
-      <p className="mt-4 text-[0.96rem] leading-relaxed text-ink-soft">
-        {course.tagline[locale]}
-      </p>
+      <div className="mt-4 flex-1">
+        <p className="text-[0.96rem] leading-relaxed text-ink-soft">
+          {course.tagline[locale]}
+        </p>
+      </div>
 
       <div className="mt-7 flex items-end justify-between gap-4 border-t border-ink/10 pt-5">
         <StatusBadge status={course.status} locale={locale} />

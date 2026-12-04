@@ -36,7 +36,7 @@ export function DepartmentCard({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/25 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/45 to-transparent"
         />
         <div className="absolute inset-x-0 bottom-0 p-5">
           <div className="flex items-center gap-3">

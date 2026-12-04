@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Locale } from "@/content/types";
 import { articles } from "@/content/journal";
-import { courses } from "@/content/courses";
+import { courses, getCourse } from "@/content/courses";
 import { departments } from "@/content/departments";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
@@ -15,6 +15,7 @@ import { Ornament } from "@/components/brand/Ornament";
 import { ArrowDown, CheckIcon } from "@/components/ui/Icons";
 import { DepartmentCard } from "@/components/cards/DepartmentCard";
 import { ArticleCard } from "@/components/cards/ArticleCard";
+import { CourseCard } from "@/components/cards/CourseCard";
 
 interface HomeViewProps {
   locale: Locale;
@@ -24,6 +25,13 @@ export function HomeView({ locale }: HomeViewProps) {
   const copy = ui[locale];
   const featuredCourse = courses.find((course) => course.featured) ?? courses[0];
   const otherLocale: Locale = locale === "en" ? "ur" : "en";
+  const selectedCourses = [
+    "reading-ghalib",
+    "psychology-of-literary-characters",
+    "short-story-writing-workshop",
+  ]
+    .map((slug) => getCourse(slug))
+    .filter((course) => course !== undefined);
 
   const heroAlt =
     locale === "en"
@@ -42,7 +50,7 @@ export function HomeView({ locale }: HomeViewProps) {
           quality={84}
           placeholder="blur"
           blurDataURL={getImageBlur("/images/hero-library.webp")}
-          className="object-cover object-center"
+          className="object-cover object-center motion-safe:animate-hero-drift"
         />
         <div
           aria-hidden="true"
@@ -59,6 +67,10 @@ export function HomeView({ locale }: HomeViewProps) {
             backgroundImage:
               "radial-gradient(circle at 18% 30%, #D8C6A5 0, transparent 32%), radial-gradient(circle at 82% 75%, #B69A65 0, transparent 30%)",
           }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 border border-ivory/15 sm:inset-5 lg:inset-7"
         />
 
         <div className="container-editorial relative flex flex-1 flex-col justify-between py-8 sm:py-10 lg:py-12">
@@ -102,7 +114,7 @@ export function HomeView({ locale }: HomeViewProps) {
 
             <h1
               lang="en"
-              className="display-hero mt-6 max-w-5xl font-display text-ivory"
+              className="display-hero mt-6 max-w-5xl whitespace-nowrap font-display text-ivory"
             >
               Bazm-e-Adab
             </h1>
@@ -132,10 +144,18 @@ export function HomeView({ locale }: HomeViewProps) {
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3 sm:gap-4">
-              <ButtonLink href={paths.courses(locale)} variant="gold">
+              <ButtonLink
+                href={paths.courses(locale)}
+                variant="gold"
+                className="w-full justify-center sm:w-auto"
+              >
                 {copy.common.exploreCourses}
               </ButtonLink>
-              <ButtonLink href={paths.about(locale)} variant="light">
+              <ButtonLink
+                href={paths.about(locale)}
+                variant="light"
+                className="w-full justify-center sm:w-auto"
+              >
                 {copy.common.discoverAcademy}
               </ButtonLink>
             </div>
@@ -169,7 +189,7 @@ export function HomeView({ locale }: HomeViewProps) {
       </section>
 
       <section id="motto" className="border-b border-ink/10 bg-parchment-light">
-        <div className="container-editorial grid gap-7 py-11 sm:py-12 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-12">
+        <div className="reveal container-editorial grid gap-7 py-11 sm:py-12 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-12">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-gold-deep/70" />
             <p className="eyebrow">{copy.home.motto.label}</p>
@@ -192,7 +212,7 @@ export function HomeView({ locale }: HomeViewProps) {
 
       <section className="bg-ivory py-20 sm:py-24 lg:py-28">
         <div className="container-editorial grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
-          <div className="relative mx-auto w-full max-w-md lg:mx-0">
+          <div className="reveal relative mx-auto w-full max-w-md lg:mx-0">
             <div
               aria-hidden="true"
               className="arch-image absolute -inset-3 border border-gold/40"
@@ -218,7 +238,7 @@ export function HomeView({ locale }: HomeViewProps) {
             </p>
           </div>
 
-          <div>
+          <div className="reveal">
             <SectionHeading
               label={copy.home.intro.label}
               title={copy.home.intro.title}
@@ -279,7 +299,7 @@ export function HomeView({ locale }: HomeViewProps) {
           }}
         />
         <div className="container-editorial relative">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="reveal flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               label={copy.home.departments.label}
               title={copy.home.departments.title}
@@ -292,7 +312,7 @@ export function HomeView({ locale }: HomeViewProps) {
             </TextLink>
           </div>
 
-          <div className="mt-12 grid gap-9 sm:grid-cols-2 xl:grid-cols-5 xl:gap-6">
+          <div className="reveal mt-12 grid gap-9 sm:grid-cols-2 xl:grid-cols-5 xl:gap-6">
             {departments.map((department) => (
               <DepartmentCard
                 key={department.id}
@@ -315,7 +335,7 @@ export function HomeView({ locale }: HomeViewProps) {
           className="pointer-events-none absolute -right-8 top-1/2 hidden h-[24rem] w-[24rem] -translate-y-1/2 rounded-full border border-gold/10 lg:block"
         />
         <div className="container-editorial relative grid gap-14 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-center lg:gap-20">
-          <div className="mx-auto w-full max-w-[19rem] sm:max-w-[21rem]">
+          <div className="reveal mx-auto w-full max-w-[19rem] sm:max-w-[21rem]">
             <BookCover
               title={featuredCourse.title[locale]}
               urduTitle={featuredCourse.title.ur}
@@ -327,7 +347,7 @@ export function HomeView({ locale }: HomeViewProps) {
             </p>
           </div>
 
-          <div>
+          <div className="reveal">
             <div className="flex flex-wrap items-center gap-4">
               <p className="eyebrow-light">{copy.home.featured.label}</p>
               <StatusBadge status={featuredCourse.status} locale={locale} tone="light" />
@@ -376,17 +396,46 @@ export function HomeView({ locale }: HomeViewProps) {
         </div>
       </section>
 
+      <section className="border-y border-ink/10 bg-parchment-light/35 py-20 sm:py-24 lg:py-28">
+        <div className="container-editorial">
+          <div className="reveal flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading
+              label={copy.home.catalogue.label}
+              title={copy.home.catalogue.title}
+              urduTitle={locale === "en" ? copy.home.catalogue.urduTitle : undefined}
+              intro={copy.home.catalogue.intro}
+            />
+            <TextLink href={paths.courses(locale)} className="shrink-0 lg:pb-2">
+              {copy.home.catalogue.cta}
+            </TextLink>
+          </div>
+
+          <div className="reveal mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {selectedCourses.map((course, index) => (
+              <CourseCard
+                key={course.slug}
+                course={course}
+                locale={locale}
+                number={String(index + 1).padStart(2, "0")}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-ivory py-20 sm:py-24 lg:py-28">
         <div className="container-editorial">
-          <SectionHeading
-            label={copy.home.why.label}
-            title={copy.home.why.title}
-            urduTitle={locale === "en" ? copy.home.why.urduTitle : undefined}
-            intro={copy.home.why.intro}
-            align="center"
-          />
+          <div className="reveal">
+            <SectionHeading
+              label={copy.home.why.label}
+              title={copy.home.why.title}
+              urduTitle={locale === "en" ? copy.home.why.urduTitle : undefined}
+              intro={copy.home.why.intro}
+              align="center"
+            />
+          </div>
 
-          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="reveal mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {copy.home.why.reasons.map((reason, index) => (
               <div key={reason.title} className="border-t border-ink/15 pt-6">
                 <span className="font-display text-[1.4rem] leading-none text-gold-deep">
@@ -406,7 +455,7 @@ export function HomeView({ locale }: HomeViewProps) {
 
       <section className="border-y border-ink/10 bg-parchment-light/55 py-20 sm:py-24 lg:py-28">
         <div className="container-editorial">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="reveal flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               label={copy.home.journal.label}
               title={copy.home.journal.title}
@@ -418,7 +467,7 @@ export function HomeView({ locale }: HomeViewProps) {
             </TextLink>
           </div>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
+          <div className="reveal mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
             <ArticleCard article={articles[0]} locale={locale} variant="featured" />
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 lg:gap-9">
               {articles.slice(1).map((article) => (
@@ -442,7 +491,7 @@ export function HomeView({ locale }: HomeViewProps) {
               "radial-gradient(circle at 50% 50%, #D8C6A5 0, transparent 42%)",
           }}
         />
-        <div className="container-editorial relative mx-auto max-w-4xl text-center">
+        <div className="reveal container-editorial relative mx-auto max-w-4xl text-center">
           <p className="eyebrow-light">{copy.home.closing.label}</p>
           <h2 className="display-section mt-5 text-ivory">
             {copy.home.closing.title}

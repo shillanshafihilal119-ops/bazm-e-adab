@@ -8,6 +8,8 @@ import { getImageBlur } from "@/lib/images";
 import { TextLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArticleCard } from "@/components/cards/ArticleCard";
+import { ReadingProgress } from "@/components/article/ReadingProgress";
+import { Ornament } from "@/components/brand/Ornament";
 import { ArrowLeft } from "@/components/ui/Icons";
 
 interface ArticleViewProps {
@@ -26,6 +28,7 @@ export function ArticleView({ article, locale }: ArticleViewProps) {
 
   return (
     <article>
+      <ReadingProgress />
       <header className="border-b border-ink/10 bg-parchment-light/40">
         <div className="container-editorial py-10 sm:py-14">
           <Link
@@ -79,7 +82,7 @@ export function ArticleView({ article, locale }: ArticleViewProps) {
 
       <div className="bg-ivory pt-10">
         <div className="container-editorial">
-          <div className="relative aspect-[16/9] overflow-hidden bg-parchment-deep">
+          <div className="reveal relative aspect-[16/9] overflow-hidden bg-parchment-deep">
             <Image
               src={article.image}
               alt={article.imageAlt[locale]}
@@ -165,6 +168,8 @@ export function ArticleView({ article, locale }: ArticleViewProps) {
                 <p key={`${block.type}-${index}`}>{block.text[locale]}</p>
               );
             })}
+
+            <Ornament tone="gold" className="mt-12 justify-start" />
           </div>
         </div>
       </div>
@@ -181,7 +186,7 @@ export function ArticleView({ article, locale }: ArticleViewProps) {
             </TextLink>
           </div>
 
-          <div className="mt-9 grid gap-10 sm:grid-cols-2">
+          <div className="reveal mt-9 grid gap-10 sm:grid-cols-2">
             {related.map((item) => (
               <ArticleCard key={item.slug} article={item} locale={locale} />
             ))}

@@ -18,10 +18,11 @@ export function CreditsView({ locale }: CreditsViewProps) {
         label={copy.credits.label}
         title={copy.credits.title}
         intro={copy.credits.intro}
+        folio="06"
       />
 
       <section className="bg-ivory py-16 sm:py-20">
-        <div className="container-editorial grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+        <div className="reveal container-editorial grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
           <div>
             <p className="eyebrow">{copy.credits.label}</p>
             <h2 className="mt-4 font-display text-[2rem] leading-tight text-ink sm:text-[2.5rem]">
@@ -54,7 +55,7 @@ export function CreditsView({ locale }: CreditsViewProps) {
       </section>
 
       <section className="border-y border-ink/10 bg-parchment-light/40 py-14 sm:py-16">
-        <div className="container-editorial grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+        <div className="reveal container-editorial grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
           <h2 className="font-display text-[1.9rem] leading-tight text-ink sm:text-[2.3rem]">
             {copy.credits.type.title}
           </h2>
@@ -62,6 +63,61 @@ export function CreditsView({ locale }: CreditsViewProps) {
             <p className="text-[0.98rem] leading-relaxed text-ink-soft">
               {copy.credits.type.body}
             </p>
+
+            <div className="mt-7 border-y border-ink/10">
+              <p className="micro-label pt-4 text-ink-faint">
+                {copy.credits.type.specimenLabel}
+              </p>
+              <div className="grid grid-cols-3 divide-x divide-ink/10">
+                <div className="px-3 py-5 text-center first:ps-0">
+                  <p
+                    lang="en"
+                    dir="ltr"
+                    className="text-[2.4rem] leading-none text-ink"
+                    style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+                  >
+                    Aa
+                  </p>
+                  <p
+                    lang="en"
+                    className="micro-label mt-3 text-ink-faint"
+                    style={{ fontFamily: "var(--font-body), Georgia, serif" }}
+                  >
+                    Cormorant
+                  </p>
+                </div>
+                <div className="px-3 py-5 text-center">
+                  <p
+                    lang="en"
+                    dir="ltr"
+                    className="text-[2rem] leading-none text-ink"
+                    style={{ fontFamily: "var(--font-body), Georgia, serif" }}
+                  >
+                    Aa
+                  </p>
+                  <p
+                    lang="en"
+                    className="micro-label mt-3 text-ink-faint"
+                    style={{ fontFamily: "var(--font-body), Georgia, serif" }}
+                  >
+                    EB Garamond
+                  </p>
+                </div>
+                <div className="px-3 py-5 text-center">
+                  <p className="font-urdu text-[2rem] leading-[1.9] text-burgundy">
+                    اب
+                  </p>
+                  <p
+                    lang="en"
+                    className="micro-label mt-3 text-ink-faint"
+                    style={{ fontFamily: "var(--font-body), Georgia, serif" }}
+                  >
+                    Nastaliq
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <p className="mt-6 border border-ink/15 bg-ivory/70 p-5 text-[0.86rem] leading-relaxed text-burgundy">
               {copy.credits.note}
             </p>
